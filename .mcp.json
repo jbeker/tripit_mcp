@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tripit": {
+      "command": "uv",
+      "args": ["run", "tripit-mcp", "serve", "--mode", "read-only"]
+    }
+  }
+}
