@@ -1,6 +1,7 @@
 import xml.etree.ElementTree as ET
 from typing import Any
 
+import httpx
 from authlib.integrations.httpx_client import AsyncOAuth1Client
 
 BASE_URL = "https://api.tripit.com/v1"
@@ -8,12 +9,18 @@ BASE_URL = "https://api.tripit.com/v1"
 
 class TripItClient:
     def __init__(self, credentials: dict):
-        self._client = AsyncOAuth1Client(
-            client_id=credentials["consumer_key"],
-            client_secret=credentials["consumer_secret"],
-            token=credentials["access_token"],
-            token_secret=credentials["access_token_secret"],
-        )
+        auth_type = credentials.get("auth_type", "oauth")
+        if auth_type == "basic":
+            self._client = httpx.AsyncClient(
+                auth=(credentials["username"], credentials["password"]),
+            )
+        else:
+            self._client = AsyncOAuth1Client(
+                client_id=credentials["consumer_key"],
+                client_secret=credentials["consumer_secret"],
+                token=credentials["access_token"],
+                token_secret=credentials["access_token_secret"],
+            )
 
     def _dict_to_xml(self, data: dict, object_type: str) -> str:
         root = ET.Element("Request")
