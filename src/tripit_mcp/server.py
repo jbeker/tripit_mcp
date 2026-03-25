@@ -20,7 +20,6 @@ def create_server(mode: str, credentials: dict) -> FastMCP:
 
     mcp = FastMCP(
         "TripIt",
-        description="Access and manage TripIt travel data",
         lifespan=lifespan,
     )
 
